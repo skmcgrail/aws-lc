@@ -3397,8 +3397,9 @@ static_assert(DTLS1_RT_MAX_HEADER_LENGTH >= DTLS1_3_RECORD_HEADER_WRITE_LENGTH,
 #define DTLS1_HM_HEADER_LENGTH 12
 
 // A DTLSMessageBitmap maintains a list of bits which may be marked to indicate
-// a portion of a message was received or ACKed.
-class DTLSMessageBitmap {
+// a portion of a message was received or ACKed. It is marked with
+// OPENSSL_EXPORT to make it available for unit tests.
+class OPENSSL_EXPORT DTLSMessageBitmap {
  public:
   // A Range represents a range of bits from |start|, inclusive, to |end|,
   // exclusive.
